@@ -125,6 +125,13 @@ export const marks = {
     [24, 12, 28, 8], [44, 20, 8, 24], [24, 44, 28, 8],
     [32, 28, 8, 8],
   ],
+  // A drop slot: a box closed on every side but the one slot a grant opens.
+  // The file (the core) rests inside, below the slot, where only the checks
+  // reach it: one way in, and the bytes kept are the sealed copy.
+  uploads: [
+    [12, 12, 16, 8], [36, 12, 16, 8], [12, 20, 8, 24], [44, 20, 8, 24], [12, 44, 40, 8],
+    [28, 32, 8, 8],
+  ],
   // A viewfinder: four corners frame the core.
   'showcase-kit': [
     [12, 12, 16, 8], [12, 20, 8, 8], [36, 12, 16, 8], [44, 20, 8, 8],

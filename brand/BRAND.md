@@ -108,6 +108,7 @@ not redrawn.
 | `eslint-plugins` | Lines of code, one token held apart and underlined | A report that points at the exact place |
 | `showcase-kit` | Four corners | A viewfinder framing the capture |
 | `jobs` | A frame holding the core deep in its mouth, one square waiting at the entrance | One job held by the worker, the next in turn |
+| `uploads` | A box closed on every side but one slot, the core resting inside below it | One way in: the bytes kept are the sealed copy, checked where the client cannot reach |
 
 The `nightcore` and `nysia` marks and their banner specs are drafts kept for
 later; neither repo has adopted them, and their app icons are unchanged.
