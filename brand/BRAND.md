@@ -138,8 +138,10 @@ A banner's diagram is a **passage**: the product's real path, drawn once.
   A label is DM Mono in `stop`, above the route; its dotted leader (2 unit,
   dash 5 7) drops, bends once toward the block and ends on the block's top
   edge in a perpendicular cap with a dot. A lone branch leans in from the
-  left, or from the right on the last step. Two causes stopped by one step
-  stack their labels and join into one leader.
+  left, or from the right on the last of two or three steps; with four steps
+  the last block sits under the end label, so its branch leans in from the
+  left too. Two causes stopped by one step stack their labels and join into
+  one leader.
 - **The social preview** lays the same passage nearly flat (the ribbon), with
   labels along the top and numbered step names along the bottom.
 
