@@ -1,0 +1,10 @@
+{ "name": "noctcore/uploads", "mark": "uploads",
+  "headline": "Only checked bytes land.", "subline": "Every grant works once. Checks read a sealed copy.",
+  "eyebrow": "NESTJS / S3 / R2 / MIT",
+  "alt": "noctcore/uploads. Only checked bytes land. Every grant works once. Checks read a sealed copy. Diagram: an upload intent passes the grant, the seal, the sniff and the scan and ends committed; the seal copies the staged bytes to a key the client cannot write, and the checks read that copy; a replayed grant stops at the grant, a renamed HTML file at the sniff and malware at the scan.",
+  "description": "One upload on its way to committed: the single-use grant is spent with one atomic take, so a replayed grant is refused; the staged bytes are copied to a sealed key the client cannot write; the sniff reads the sealed copy's first bytes, so HTML renamed to .png is refused; the full fail-closed scan refuses malware, and only then is the upload committed.",
+  "diagram": { "start": "intent", "end": "committed", "gates": [
+    { "name": "grant", "stops": ["replayed grant"] },
+    { "name": "seal" },
+    { "name": "sniff", "stops": ["renamed HTML"] },
+    { "name": "scan", "stops": ["malware"] } ] } }

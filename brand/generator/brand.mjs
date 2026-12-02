@@ -125,6 +125,13 @@ export const marks = {
     [24, 12, 28, 8], [44, 20, 8, 24], [24, 44, 28, 8],
     [32, 28, 8, 8],
   ],
+  // A drop slot: a box closed on every side but the one slot a grant opens.
+  // The file (the core) rests inside, below the slot, where only the checks
+  // reach it: one way in, and the bytes kept are the sealed copy.
+  uploads: [
+    [12, 12, 16, 8], [36, 12, 16, 8], [12, 20, 8, 24], [44, 20, 8, 24], [12, 44, 40, 8],
+    [28, 32, 8, 8],
+  ],
   // A viewfinder: four corners frame the core.
   'showcase-kit': [
     [12, 12, 16, 8], [12, 20, 8, 8], [36, 12, 16, 8], [44, 20, 8, 8],
@@ -239,9 +246,11 @@ export function passage(spec, rects, palette) {
     const widths = labels.map((label) => measure(label, labelSize, faces.mono));
     if (labels.length === 1) {
       // Labels step down 45 units per step from the right so they never share
-      // a row. A lone branch leans in from the left, except on the last step
-      // where it comes in from the right, as on noctcore/auth.
-      const side = last ? 1 : -1;
+      // a row. A lone branch leans in from the left, except on the last of two
+      // or three steps where it comes in from the right, as on noctcore/auth.
+      // With four steps the last block sits under the end label, so its branch
+      // leans in from the left like the others.
+      const side = last && gates.length < 4 ? 1 : -1;
       const sx = x + side * 76;
       const labelY = Math.max(56 + (gates.length - 1 - index) * 45, capY - 252);
       const lx = Math.min(side < 0 ? sx - widths[0] * 0.5 : sx - widths[0] * 0.35, 1040 - widths[0]);
