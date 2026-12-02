@@ -38,6 +38,7 @@ noctcore is home to a small family of developer tools built around one idea: aut
 | [**ESLint plugins**](https://github.com/noctcore/eslint-plugins) | Sixteen focused plugins, a shared utils package and a catalog of whole-repo lint-meta rules. They catch architecture, contract, data-integrity and safety problems that generic linters can't see. | Shipped, on npm | [Docs](https://noctcore.github.io/eslint-plugins/) · [Where to start](https://github.com/noctcore/eslint-plugins#where-to-start) |
 | [**showcase-kit**](https://github.com/noctcore/showcase-kit) | Capture, frame and export showcase images of desktop, web and terminal apps for READMEs and portfolios, from one config file. | Shipped, 0.3 on npm | [Docs](https://noctcore.github.io/showcase-kit/) · [Gallery](https://noctcore.github.io/showcase-kit/gallery/) |
 | [**jobs**](https://github.com/noctcore/jobs) | BullMQ 6 for NestJS with the safe choice made the default: typed queues with required retry and retention policies, a dedupe on every enqueue, producers that fail fast during a Redis outage, sweeps that run once per tick across replicas and a shutdown that waits for running jobs. | Shipped, 0.1 on npm | [Docs](https://noctcore.github.io/jobs/) · [Getting started](https://noctcore.github.io/jobs/start/getting-started/) |
+| [**uploads**](https://github.com/noctcore/uploads) | Safe uploads for TypeScript servers: a single-use grant per upload, a staged then sealed object lifecycle where the copy is checked instead of the bytes the client can still change, a magic-byte content sniff, a fail-closed clamd scan and sweeps for what was never claimed. Refuses to start in production on an unsafe configuration. S3, R2 and RustFS, Redis and NestJS adapters. | Shipped, 0.1 on npm (pre-1.0) | [Docs](https://noctcore.github.io/uploads/) · [Getting started](https://noctcore.github.io/uploads/build/getting-started/) |
 
 ### Packages
 
@@ -60,6 +61,15 @@ All five packages share one version. Pre-1.0: the API may change in any release.
 | Package | npm | What it does | Docs |
 | :-- | :-- | :-- | :-- |
 | [`@noctcore/harness`](https://github.com/noctcore/harness/tree/main/packages/harness) | [![npm](https://img.shields.io/npm/v/@noctcore/harness?label=)](https://www.npmjs.com/package/@noctcore/harness) | `harness check` runs the checks in a repo's manifest, `harness lint-meta` runs its whole-repo rule registry, `harness catalog` documents the rules. Subpaths: `/rules` (ready-made lint-meta rules) and `/pinned-tools` (zizmor, actionlint and gitleaks at a pinned version). | [docs](https://noctcore.github.io/harness/) |
+
+#### uploads
+
+```sh
+npm i @noctcore/uploads @noctcore/uploads-s3 @noctcore/uploads-redis @noctcore/uploads-nestjs   # or bun add / pnpm add
+npm i @aws-sdk/client-s3 @aws-sdk/s3-presigned-post @aws-sdk/s3-request-presigner ioredis   # peers of the S3 and Redis adapters
+```
+
+Add `@nestjs/common` and `@nestjs/core` (11 or later) if the app is not already NestJS, and `@noctcore/jobs` to run the sweeps. Define a policy, create the service, issue an intent and commit it. The [getting started guide](https://noctcore.github.io/uploads/build/getting-started/) walks one upload end to end.
 
 #### ESLint plugins
 
@@ -99,6 +109,17 @@ Pre-1.0: the API may change in any minor release.
 | Package | npm | What it does | Docs |
 | :-- | :-- | :-- | :-- |
 | [`@noctcore/jobs`](https://github.com/noctcore/jobs/tree/main/packages/jobs) | [![npm](https://img.shields.io/npm/v/@noctcore/jobs?label=)](https://www.npmjs.com/package/@noctcore/jobs) | `defineQueue` with a typed policy, `queue.add` with a required dedupe, `@Worker` on a `JobHost` base, `@Sweep` on BullMQ job schedulers, `installGracefulShutdown`, and Prometheus, OpenTelemetry and Sentry adapters. | [docs](https://noctcore.github.io/jobs/) |
+
+#### uploads
+
+Pre-1.0: the API may change in any minor release.
+
+| Package | npm | What it does | Docs |
+| :-- | :-- | :-- | :-- |
+| [`@noctcore/uploads`](https://github.com/noctcore/uploads/tree/main/packages/uploads) | [![npm](https://img.shields.io/npm/v/@noctcore/uploads?label=)](https://www.npmjs.com/package/@noctcore/uploads) | The core: `definePolicy` with a required size limit, single-use grants, the content sniff, the seal step, sweeps, boot refusals, the clamd scanner (`/clamd`) and conformance suites (`/testing`). No runtime dependencies. | [docs](https://noctcore.github.io/uploads/) |
+| [`@noctcore/uploads-s3`](https://github.com/noctcore/uploads/tree/main/packages/uploads-s3) | [![npm](https://img.shields.io/npm/v/@noctcore/uploads-s3?label=)](https://www.npmjs.com/package/@noctcore/uploads-s3) | The S3 store with `aws`, `r2` and `rustfs` profiles, each declaring the presigned bind it enforces. Peers: the AWS SDK v3 S3 packages. | [docs](https://noctcore.github.io/uploads/build/stores/) |
+| [`@noctcore/uploads-redis`](https://github.com/noctcore/uploads/tree/main/packages/uploads-redis) | [![npm](https://img.shields.io/npm/v/@noctcore/uploads-redis?label=)](https://www.npmjs.com/package/@noctcore/uploads-redis) | The Redis grant store: written once, spent with one `GETDEL`. Peer: `ioredis`. | [docs](https://noctcore.github.io/uploads/build/stores/) |
+| [`@noctcore/uploads-nestjs`](https://github.com/noctcore/uploads/tree/main/packages/uploads-nestjs) | [![npm](https://img.shields.io/npm/v/@noctcore/uploads-nestjs?label=)](https://www.npmjs.com/package/@noctcore/uploads-nestjs) | The NestJS module, the proxied upload route with CSRF left on, and the sweeps on `@noctcore/jobs` (`/sweeps`). Peers: `@nestjs/common`, `@nestjs/core`, optionally `@noctcore/jobs`. | [docs](https://noctcore.github.io/uploads/build/nestjs/) |
 
 ### Quickstart
 
@@ -169,6 +190,7 @@ New here? Start with `code-quality`, `async-safety` and `contracts`, then add th
 - ESLint plugin docs: [noctcore.github.io/eslint-plugins](https://noctcore.github.io/eslint-plugins/)
 - showcase-kit docs: [noctcore.github.io/showcase-kit](https://noctcore.github.io/showcase-kit/)
 - jobs docs: [noctcore.github.io/jobs](https://noctcore.github.io/jobs/)
+- uploads docs: [noctcore.github.io/uploads](https://noctcore.github.io/uploads/)
 - Nightcore releases: [github.com/noctcore/nightcore/releases](https://github.com/noctcore/nightcore/releases)
 - Web: [shirone.dev](https://shirone.dev)
 - Contact: [support@shirone.dev](mailto:support@shirone.dev)
