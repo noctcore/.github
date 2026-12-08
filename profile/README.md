@@ -33,7 +33,7 @@ noctcore is home to a small family of developer tools built around one idea: aut
 
 | Project | What it is | Status | Get it |
 | :-- | :-- | :-- | :-- |
-| [**auth**](https://github.com/noctcore/auth) | Authentication for TypeScript servers in the spirit of Lucia: sessions, Argon2id passwords, one-time tokens, throttling, CSRF and enumeration-safe flows over storage interfaces, one readable module per attack. Redis, Prisma, NestJS and tRPC adapters. | Early development, 0.12 on npm (pre-1.0, not for production yet) | [Docs](https://noctcore.github.io/auth/) · [Example app](https://github.com/noctcore/auth/tree/main/examples/basic) |
+| [**auth**](https://github.com/noctcore/auth) | Authentication for TypeScript servers in the spirit of Lucia: sessions, Argon2id passwords, one-time tokens, throttling, CSRF and enumeration-safe flows over storage interfaces, one readable module per attack. Redis, Prisma, Drizzle, NestJS, tRPC and Next.js adapters. | Early development, 0.13 on npm (pre-1.0, not for production yet) | [Docs](https://noctcore.github.io/auth/) · [Example app](https://github.com/noctcore/auth/tree/main/examples/basic) |
 | [**harness**](https://github.com/noctcore/harness) | Holds a TypeScript repo to its own rules in any CI: a check runner over a committed manifest, a lint-meta engine for whole-repo rules ESLint cannot reach, ready-made rules (`/rules`) and zizmor, actionlint and gitleaks pinned to an exact version (`/pinned-tools`). Zero runtime dependencies, no network, no account. | Shipped, 0.9 on npm | [Docs](https://noctcore.github.io/harness/) · `npx @noctcore/harness check` |
 | [**ESLint plugins**](https://github.com/noctcore/eslint-plugins) | Sixteen focused plugins, a shared utils package and a catalog of whole-repo lint-meta rules. They catch architecture, contract, data-integrity and safety problems that generic linters can't see. | Shipped, on npm | [Docs](https://noctcore.github.io/eslint-plugins/) · [Where to start](https://github.com/noctcore/eslint-plugins#where-to-start) |
 | [**showcase-kit**](https://github.com/noctcore/showcase-kit) | Capture, frame and export showcase images of desktop, web and terminal apps for READMEs and portfolios, from one config file. | Shipped, 0.3 on npm | [Docs](https://noctcore.github.io/showcase-kit/) · [Gallery](https://noctcore.github.io/showcase-kit/gallery/) |
@@ -46,15 +46,17 @@ The apps ship as installers or from source; the libraries are published on npm w
 
 #### auth
 
-All five packages share one version. Pre-1.0: the API may change in any release.
+All seven packages share one version. Pre-1.0: the API may change in any release.
 
 | Package | npm | What it does | Docs |
 | :-- | :-- | :-- | :-- |
-| [`@noctcore/auth`](https://github.com/noctcore/auth/tree/main/packages/auth) | [![npm](https://img.shields.io/npm/v/@noctcore/auth?label=)](https://www.npmjs.com/package/@noctcore/auth) | The framework-free core: sessions, password hashing, one-time tokens, throttling and flows over storage interfaces, plus the Argon2id hasher and the two-factor, membership and invitations plugins as subpaths. | [docs](https://noctcore.github.io/auth/) |
+| [`@noctcore/auth`](https://github.com/noctcore/auth/tree/main/packages/auth) | [![npm](https://img.shields.io/npm/v/@noctcore/auth?label=)](https://www.npmjs.com/package/@noctcore/auth) | The framework-free core: sessions, password hashing, one-time tokens, throttling and flows over storage interfaces, plus the Argon2id hasher and the two-factor, membership, invitations, OAuth (generic OIDC, Google, GitHub, Discord), API keys and device-code plugins as subpaths. | [docs](https://noctcore.github.io/auth/) |
 | [`@noctcore/auth-redis`](https://github.com/noctcore/auth/tree/main/packages/auth-redis) | [![npm](https://img.shields.io/npm/v/@noctcore/auth-redis?label=)](https://www.npmjs.com/package/@noctcore/auth-redis) | Redis session, counter, two-factor and membership stores on ioredis. | |
 | [`@noctcore/auth-prisma`](https://github.com/noctcore/auth/tree/main/packages/auth-prisma) | [![npm](https://img.shields.io/npm/v/@noctcore/auth-prisma?label=)](https://www.npmjs.com/package/@noctcore/auth-prisma) | Prisma 7 user, one-time token, two-factor and membership stores, plus the schema to merge into yours. | |
+| [`@noctcore/auth-drizzle`](https://github.com/noctcore/auth/tree/main/packages/auth-drizzle) | [![npm](https://img.shields.io/npm/v/@noctcore/auth-drizzle?label=)](https://www.npmjs.com/package/@noctcore/auth-drizzle) | Drizzle ORM user and one-time token stores, PostgreSQL session and counter stores for apps without Redis, and the OAuth provider account store, with the tables and migrations to merge into yours. | |
 | [`@noctcore/auth-nestjs`](https://github.com/noctcore/auth/tree/main/packages/auth-nestjs) | [![npm](https://img.shields.io/npm/v/@noctcore/auth-nestjs?label=)](https://www.npmjs.com/package/@noctcore/auth-nestjs) | A NestJS module: a closed-by-default session guard, CSRF middleware, decorators and trust-proxy setup. | |
 | [`@noctcore/auth-trpc`](https://github.com/noctcore/auth/tree/main/packages/auth-trpc) | [![npm](https://img.shields.io/npm/v/@noctcore/auth-trpc?label=)](https://www.npmjs.com/package/@noctcore/auth-trpc) | tRPC middlewares: a session context, guarded procedures, CSRF on mutations, safe error mapping and Zod schemas, for plain tRPC and nestjs-trpc. | |
+| [`@noctcore/auth-nextjs`](https://github.com/noctcore/auth/tree/main/packages/auth-nextjs) | [![npm](https://img.shields.io/npm/v/@noctcore/auth-nextjs?label=)](https://www.npmjs.com/package/@noctcore/auth-nextjs) | Next.js App Router helpers: the session in Server Components, Server Actions and Route Handlers behind the CSRF and session checks, cookie writes and a presence-only proxy. | |
 
 #### harness
 
@@ -127,7 +129,7 @@ Pre-1.0: the API may change in any minor release.
 
 ```sh
 npm i @noctcore/auth @node-rs/argon2          # the core and its optional Argon2id peer
-npm i @noctcore/auth-redis @noctcore/auth-prisma   # the store adapters, as you need them
+npm i @noctcore/auth-redis @noctcore/auth-prisma   # the store adapters, as you need them (or @noctcore/auth-drizzle)
 ```
 
 The [getting started guide](https://noctcore.github.io/auth/start/getting-started/) wires the stores and calls the flows from your own routes.
